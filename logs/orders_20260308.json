@@ -1,0 +1,3 @@
+{"timestamp": "2026-03-08T11:47:09.815301", "exchange": "binance", "symbol": "BTCUSDT", "order_id": "12345", "side": "buy", "amount": 0.001, "price": 50000.0, "status": "filled", "message": "\u6d4b\u8bd5\u8ba2\u5355", "type": "order"}
+{"timestamp": "2026-03-08T11:48:13.761476", "exchange": "binance", "symbol": "BTCUSDT", "order_id": "order_001", "side": "buy", "amount": 0.001, "price": 50000.0, "status": "submitted", "message": "\u9650\u4ef7\u5355", "type": "order"}
+{"timestamp": "2026-03-08T11:48:13.761558", "exchange": "gate", "symbol": "BTC_USDT", "order_id": "order_002", "side": "sell", "amount": 0.002, "price": 50100.0, "status": "filled", "message": "\u5e02\u4ef7\u5355", "type": "order"}

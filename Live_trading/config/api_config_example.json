@@ -1,0 +1,54 @@
+{
+  "exchanges": {
+    "okx": {
+      "api_key": "YOUR_OKX_API_KEY_HERE",
+      "api_secret": "YOUR_OKX_API_SECRET_HERE",
+      "passphrase": "YOUR_OKX_PASSPHRASE_HERE",
+      "testnet": false,
+      "timeout": 30,
+      "rate_limit": 20
+    },
+    "gate": {
+      "api_key": "YOUR_GATE_API_KEY_HERE",
+      "api_secret": "YOUR_GATE_API_SECRET_HERE",
+      "testnet": false,
+      "timeout": 30,
+      "rate_limit": 20
+    }
+  },
+  "trading": {
+    "default_exchange": "okx",
+    "symbols": ["BTC/USDT", "ETH/USDT", "SOL/USDT"],
+    "base_currency": "USDT",
+    "trade_amount": 100,
+    "max_position": 5,
+    "leverage": 1,
+    "stop_loss": 0.05,
+    "take_profit": 0.1
+  },
+  "monitoring": {
+    "enable": true,
+    "log_level": "INFO",
+    "save_trades": true,
+    "save_interval": 300
+  },
+  "risk_management": {
+    "max_daily_loss": 0.1,
+    "max_position_size": 0.5,
+    "cooldown_after_loss": 300,
+    "enable_circuit_breaker": true
+  },
+  "notifications": {
+    "enable": false,
+    "telegram": {
+      "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+      "chat_id": "YOUR_CHAT_ID"
+    },
+    "email": {
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "username": "your_email@gmail.com",
+      "password": "your_password"
+    }
+  }
+}

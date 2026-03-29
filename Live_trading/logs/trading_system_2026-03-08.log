@@ -1,0 +1,4 @@
+2026-03-08 15:43:16 - trading_system - INFO - 日志系统测试开始
+2026-03-08 15:43:16 - trading_system - WARNING - 这是一条警告信息
+2026-03-08 15:43:16 - trading_system - ERROR - 这是一条错误信息
+2026-03-08 15:43:16 - trading_system - CRITICAL - 这是一条严重错误信息

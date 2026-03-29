@@ -1,0 +1,115 @@
+# 监控系统配置
+# 可以根据需要调整以下设置
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # 日志目录
+  log_dir: "logs"
+  
+  # 是否启用控制台输出
+  console_output: true
+  
+  # 日志文件最大大小 (MB)
+  max_file_size: 10
+  
+  # 保留的日志文件数量
+  backup_count: 7
+
+# 监控配置
+monitoring:
+  # 监控更新间隔 (秒)
+  update_interval: 5
+  
+  # 是否启用HTTP监控服务器
+  enable_http: true
+  
+  # HTTP服务器端口
+  http_port: 8080
+  
+  # 是否启用TUI监控
+  enable_tui: false
+  
+  # 内存中保留的记录数量
+  max_records:
+    signals: 100
+    orders: 100
+    trades: 100
+    errors: 50
+
+# 图表配置
+charts:
+  # 图表输出目录
+  output_dir: "charts"
+  
+  # 图表尺寸 (英寸)
+  figure_size:
+    width: 12
+    height: 6
+    
+  # 图表DPI
+  dpi: 150
+  
+  # 自动生成日报表的时间 (24小时制)
+  daily_report_time: "23:59"
+
+# 报警配置
+alerts:
+  # 错误阈值 - 达到此数量后触发报警
+  error_threshold: 10
+  
+  # 连续无信号报警阈值 (分钟)
+  no_signal_threshold: 30
+  
+  # 是否启用邮件报警 (需要配置SMTP)
+  enable_email_alerts: false
+  
+  # 是否启用Webhook报警
+  enable_webhook_alerts: false
+
+# 交易所特定配置
+exchanges:
+  binance:
+    # 监控的交易对
+    symbols: ["BTCUSDT", "ETHUSDT"]
+    
+    # API调用频率限制 (次/秒)
+    rate_limit: 10
+    
+  gate:
+    symbols: ["BTC_USDT", "ETH_USDT"]
+    rate_limit: 10
+    
+  okx:
+    symbols: ["BTC-USDT-SWAP", "ETH-USDT-SWAP"]
+    rate_limit: 10
+
+# 策略监控配置
+strategy_monitoring:
+  # 是否记录所有策略信号
+  log_all_signals: true
+  
+  # 信号过滤阈值 (百分比)
+  signal_threshold: 0.05
+  
+  # 是否记录市场数据
+  log_market_data: false
+  
+  # 市场数据记录频率 (秒)
+  market_data_interval: 60
+
+# 性能监控
+performance:
+  # 是否监控系统资源使用
+  monitor_resources: true
+  
+  # 资源监控间隔 (秒)
+  resource_interval: 60
+  
+  # 是否记录循环执行时间
+  log_cycle_time: true
+  
+  # 循环超时报警阈值 (秒)
+  cycle_timeout: 2.0

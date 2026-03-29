@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Monitor Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e6e6e6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #10b981;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #374151;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4b5563;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #60a5fa;
+        }
+        
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .positive {
+            color: #10b981;
+        }
+        
+        .negative {
+            color: #ef4444;
+        }
+        
+        .neutral {
+            color: #6b7280;
+        }
+        
+        .chart-container {
+            height: 300px;
+            margin-top: 10px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: left;
+            padding: 12px 15px;
+            background: rgba(55, 65, 81, 0.5);
+            color: #9ca3af;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #374151;
+        }
+        
+        tr:hover {
+            background: rgba(55, 65, 81, 0.3);
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-info {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.2);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #00b4db, #0083b0);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-secondary {
+            background: #4b5563;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #6b7280;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #2d3748;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 Trading Monitor Dashboard</h1>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Live</span>
+                <span id="timestamp" class="neutral">--:--:--</span>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- PnL Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Total PnL</div>
+                    <div class="card-value positive" id="total-pnl">$0.00</div>
+                </div>
+                <div class="chart-container" id="pnl-chart"></div>
+            </div>
+            
+            <!-- Positions Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Active Positions</div>
+                    <div class="card-value" id="positions-count">0</div>
+                </div>
+                <div class="table-container">
+                    <table id="positions-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Size</th>
+                                <th>Entry</th>
+                                <th>PnL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="positions-body">
+                            <!-- Positions will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Orders Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Active Orders</div>
+                    <div class="card-value" id="orders-count">0</div>
+                </div>
+                <div class="table-container">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Side</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                            <!-- Orders will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Performance Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Performance Metrics</div>
+                </div>
+                <div class="performance-metrics">
+                    <div class="metric-row">
+                        <span>Win Rate:</span>
+                        <span id="win-rate" class="positive">0%</span>
+                    </div>
+                    <div class="metric-row">
+                        <span>Total Trades:</span>
+                        <span id="total-trades">0</span>
+                    </div>
+                    <div class="metric-row">
+                        <span>Avg Profit:</span>
+                        <span id="avg-profit" class="positive">$0.00</span>
+                    </div>
+                    <div class="metric-row">
+                        <span>Avg Loss:</span>
+                        <span id="avg-loss" class="negative">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alerts Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Recent Alerts</div>
+                </div>
+                <div id="alerts-container">
+                    <!-- Alerts will be populated here -->
+                </div>
+            </div>
+            
+            <!-- System Status Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">System Status</div>
+                </div>
+                <div class="system-status">
+                    <div class="status-row">
+                        <span>Uptime:</span>
+                        <span id="uptime">0s</span>
+                    </div>
+                    <div class="status-row">
+                        <span>API Status:</span>
+                        <span id="api-status" class="positive">Connected</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Last Update:</span>
+                        <span id="last-update">--:--:--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="refreshData()">Refresh Data</button>
+            <button class="btn btn-secondary" onclick="exportData()">Export Data</button>
+            <button class="btn btn-secondary" onclick="showLogs()">View Logs</button>
+        </div>
+        
+        <div class="footer">
+            <p>Trading Monitor Dashboard v1.0.0 | Real-time monitoring system</p>
+            <p>Connected to: OKX, Gate, Binance</p>
+        </div>
+    </div>
+    
+    <script>
+        // Connect to SocketIO server
+        const socket = io();
+        
+        // Initialize charts
+        let pnlChart = null;
+        let positionsChart = null;
+        
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('timestamp').textContent = timeString;
+        }
+        
+        // Format currency
+        function formatCurrency(value) {
+            return '$' + parseFloat(value).toFixed(2);
+        }
+        
+        // Format percentage
+        function formatPercentage(value) {
+            return parseFloat(value).toFixed(2) + '%';
+        }
+        
+        // Update dashboard with data
+        function updateDashboard(data) {
+            // Update metrics
+            if (data.metrics) {
+                document.getElementById('total-pnl').textContent = 
+                    formatCurrency(data.metrics.total_pnl || 0);
+                document.getElementById('positions-count').textContent = 
+                    data.metrics.active_positions || 0;
+                document.getElementById('orders-count').textContent = 
+                    data.metrics.active_orders || 0;
+                document.getElementById('win-rate').textContent = 
+                    formatPercentage(data.metrics.win_rate || 0);
+                document.getElementById('total-trades').textContent = 
+                    data.metrics.total_trades || 0;
+                document.getElementById('avg-profit').textContent = 
+                    formatCurrency(data.metrics.avg_profit || 0);
+                document.getElementById('avg-loss').textContent = 
+                    formatCurrency(data.metrics.avg_loss || 0);
+            }
+            
+            // Update positions table
+            if (data.positions && Array.isArray(data.positions)) {
+                const positionsBody = document.getElementById('positions-body');
+                positionsBody.innerHTML = '';
+                
+                data.positions.forEach(position => {
+                    const row = document.createElement('tr');
+                    const pnlClass = (position.pnl || 0) >= 0 ? 'positive' : 'negative';
+                    
+                    row.innerHTML = `
+                        <td>${position.symbol || 'N/A'}</td>
+                        <td>${position.size || '0'}</td>
+                        <td>${formatCurrency(position.entry_price || 0)}</td>
+                        <td class="${pnlClass}">${formatCurrency(position.pnl || 0)}</td>
+                    `;
+                    positionsBody.appendChild(row);
+                });
+            }
+            
+            // Update orders table
+            if (data.orders && Array.isArray(data.orders)) {
+                const ordersBody = document.getElementById('orders-body');
+                ordersBody.innerHTML = '';
+                
+                data.orders.forEach(order => {
+                    const row = document.createElement('tr');
+                    const sideClass = order.side === 'buy' ? 'positive' : 'negative';
+                    
+                    row.innerHTML = `
+                        <td>${order.symbol || 'N/A'}</td>
+                        <td class="${sideClass}">${order.side || 'N/A'}</td>
+                        <td>${formatCurrency(order.price || 0)}</td>
+                        <td>${order.status || 'pending'}</td>
+                    `;
+                    ordersBody.appendChild(row);
+                });
+            }
+            
+            // Update alerts
+            if (data.alerts && Array.isArray(data.alerts)) {
+                const alertsContainer = document.getElementById('alerts-container');
+                alertsContainer.innerHTML = '';
+                
+                data.alerts.slice(0, 5).forEach(alert => {
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = `alert alert-${alert.level || 'info'}`;
+                    
+                    const time = new Date(alert.timestamp).toLocaleTimeString();
+                    alertDiv.innerHTML = `
+                        <span>${alert.message || 'No message'}</span>
+                        <small>${time}</small>
+                    `;
+                    alertsContainer.appendChild(alertDiv);
+                });
+            }
+            
+            // Update system status
+            if (data.system_status) {
+                document.getElementById('uptime').textContent = 
+                    formatUptime(data.system_status.uptime || 0);
+                document.getElementById('last-update').textContent = 
+                    new Date(data.system_status.last_update).toLocaleTimeString();
+            }
+            
+            // Update PnL chart
+            updatePnLChart(data);
+        }
+        
+        // Format uptime
+        function formatUptime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            
+            if (hours > 0) {
+                return `${hours}h ${minutes}m ${secs}s`;
+            } else if (minutes > 0) {
+                return `${minutes}m ${secs}s`;
+            } else {
+                return `${secs}s`;
+            }
+        }
+        
+        // Update PnL chart
+        function updatePnLChart(data) {
+            if (!data.performance || !data.performance.pnl_history) return;
+            
+            const pnlHistory = data.performance.pnl_history;
+            const dates = pnlHistory.map(item => new Date(item.timestamp));
+            const values = pnlHistory.map(item => item.value);
+            
+            const chartData = [{
+                x: dates,
+                y: values,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'PnL',
+                line: { color: '#10b981', width: 2 },
+                marker: { size: 6 }
+            }];
+            
+            const layout = {
+                title: 'PnL Over Time',
+                xaxis: { title: 'Time' },
+                yaxis: { title: 'PnL (USDT)' },
+                template: 'plotly_dark',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#e6e6e6' }
+            };
+            
+            if (!pnlChart) {
+                pnlChart = Plotly.newPlot('pnl-chart', chartData, layout);
+            } else {
+                Plotly.react('pnl-chart', chartData, layout);
+            }
+        }
+        
+        // Refresh data manually
+        function refreshData() {
+            socket.emit('request_data', { type: 'all' });
+        }
+        
+        // Export data
+        function exportData() {
+            fetch('/api/metrics')
+                .then(response => response.json())
+                .then(data => {
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `trading-data-${new Date().toISOString()}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+        }
+        
+        // Show logs
+        function showLogs() {
+            window

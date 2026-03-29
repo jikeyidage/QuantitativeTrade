@@ -1,0 +1,43 @@
+{
+    "binance": {
+        "api_key": "5hOkj7s4y29llS2pPJjiBgMkw1skmOFUH5XdbBMREpdNBDOUTjZFV8z2PyODR9LO",
+        "api_secret": "ElCIwoIYoWVAhZUcDo5RUcC4IBSAQxQMB68c4k7LGzZWDCbYyICdBMLK0JpR9Lm1",
+        "passphrase": ""
+    },
+    "binance_testnet": {
+        "api_key": "5wOfsF4xWeaH2DOSfE9eKTOGiCWmUUESQdsBpYN7zyYkEt9woQ0p10PawO23jpsN",
+        "api_secret": "F866yCyB4To7VFmVcp2bfwnpMUTrhr2cl9PDIAup4xQNyN97YdBKTBNYLJfGe83k",
+        "passphrase": ""
+    },
+    "okx": {
+        "api_key": "07b33616-48ae-4bf2-9185-648623dc6095",
+        "api_secret": "D05FC8AA5B04672265A34D5D9A323119",
+        "passphrase": "okx_Pass1",
+        "simulated": false
+    },
+    "okx_testnet": {
+        "api_key": "58d731fa-518e-4ef2-aea6-5f629e5119c8",
+        "api_secret": "F99696061FCCABB520271E9B0E467A09",
+        "passphrase": "okx_Sim1",
+        "simulated": true
+    },
+    "gate": {
+        "name":"梁山量化游击队",
+        "api_key": "4a282fdd86d722f35de518b56f20d0f1",
+        "api_secret": "7c6b7816288c4b81a38f38980674a676f5cb6c896497203e5687bc6c1e6d7f85"
+    },
+    "dydx": {
+        "api_key": "",
+        "api_secret": "",
+        "passphrase": "",
+        "stark_private_key": ""
+    },
+    "hyperliquid": {
+        "name":"api_my_wallet",
+        "address": "0x19F89E6E11FE7f2dc43E0B94652c0D05Fc62cB0E",
+        "private_key": "0x56ebab992b7ac14dc95bae3cb9cb6c4aa1823deed6b711959d748f3478ac9218"
+    },
+    "serum": {
+        "private_key": ""
+    }
+}

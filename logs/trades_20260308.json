@@ -1,0 +1,3 @@
+{"timestamp": "2026-03-08T11:47:09.815435", "exchange": "binance", "symbol": "BTCUSDT", "trade_id": "67890", "side": "buy", "amount": 0.001, "price": 50000.0, "fee": 0.5, "type": "trade"}
+{"timestamp": "2026-03-08T11:48:13.761616", "exchange": "binance", "symbol": "BTCUSDT", "trade_id": "trade_001", "side": "buy", "amount": 0.001, "price": 50000.0, "fee": 0.5, "type": "trade"}
+{"timestamp": "2026-03-08T11:48:13.762122", "exchange": "gate", "symbol": "BTC_USDT", "trade_id": "trade_002", "side": "sell", "amount": 0.002, "price": 50100.0, "fee": 1.0, "type": "trade"}

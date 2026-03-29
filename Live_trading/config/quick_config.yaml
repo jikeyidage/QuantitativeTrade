@@ -1,0 +1,242 @@
+# 实盘交易系统快速配置
+# 复制此文件为 monitoring_config.yaml 并修改
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # 日志文件路径
+  file_path: "logs/trading.log"
+  
+  # 最大日志文件大小 (MB)
+  max_file_size: 10
+  
+  # 保留的日志文件数量
+  backup_count: 5
+
+# 监控配置
+monitoring:
+  # 启用HTTP监控
+  enable_http: true
+  
+  # HTTP服务器端口
+  http_port: 8080
+  
+  # HTTP服务器主机
+  http_host: "0.0.0.0"
+  
+  # 更新间隔 (秒)
+  update_interval: 5
+  
+  # 启用TUI监控
+  enable_tui: true
+  
+  # TUI刷新频率 (毫秒)
+  tui_refresh_ms: 1000
+
+# 交易配置
+trading:
+  # 交易所配置
+  exchanges:
+    - "okx"
+    - "gate"
+  
+  # 交易对
+  symbols:
+    - "BTC/USDT"
+    - "ETH/USDT"
+  
+  # 交易量 (USDT)
+  trade_amount: 100
+  
+  # 最大持仓数量
+  max_position: 10
+
+# 报警配置
+alerts:
+  # 错误阈值
+  error_threshold: 10
+  
+  # 启用邮件报警
+  enable_email: false
+  
+  # 邮件配置
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "your_email@gmail.com"
+    password: "your_password"
+    recipients:
+      - "recipient1@example.com"
+      - "recipient2@example.com"
+
+# 图表配置
+charts:
+  # 启用自动图表生成
+  enable_auto_charts: true
+  
+  # 图表保存路径
+  save_path: "charts/"
+  
+  # 图表格式
+  format: "png"
+  
+  # 图表尺寸
+  width: 12
+  height: 8
+  
+  # DPI
+  dpi: 100
+
+# 性能配置
+performance:
+  # 启用性能监控
+  enable_perf_monitor: true
+  
+  # 内存使用阈值 (MB)
+  memory_threshold: 1024
+  
+  # CPU使用阈值 (%)
+  cpu_threshold: 80
+  
+  # 磁盘使用阈值 (%)
+  disk_threshold: 90
+
+# 网络配置
+network:
+  # API请求超时 (秒)
+  api_timeout: 10
+  
+  # 重试次数
+  retry_count: 3
+  
+  # 重试延迟 (秒)
+  retry_delay: 1
+  
+  # 启用代理
+  enable_proxy: false
+  
+  # 代理配置
+  proxy:
+    http: "http://proxy.example.com:8080"
+    https: "https://proxy.example.com:8080"
+
+# 数据保存配置
+data:
+  # 启用数据保存
+  enable_save: true
+  
+  # 数据保存路径
+  save_path: "data/"
+  
+  # 保存间隔 (分钟)
+  save_interval: 5
+  
+  # 最大数据文件大小 (MB)
+  max_file_size: 100
+  
+  # 数据备份数量
+  backup_count: 10
+
+# 调试配置
+debug:
+  # 启用调试模式
+  enable_debug: false
+  
+  # 调试日志级别
+  debug_level: "DEBUG"
+  
+  # 启用详细日志
+  verbose_logging: false
+  
+  # 启用API调用日志
+  log_api_calls: false
+
+# 安全配置
+security:
+  # 启用API密钥加密
+  encrypt_api_keys: true
+  
+  # 加密密钥文件
+  encryption_key_file: "config/encryption.key"
+  
+  # 启用访问控制
+  enable_access_control: false
+  
+  # 允许的IP地址
+  allowed_ips:
+    - "127.0.0.1"
+    - "192.168.1.0/24"
+  
+  # 启用API速率限制
+  enable_rate_limit: true
+  
+  # 请求限制 (每分钟)
+  rate_limit: 60
+
+# 通知配置
+notifications:
+  # 启用桌面通知
+  enable_desktop_notify: false
+  
+  # 启用声音通知
+  enable_sound_notify: false
+  
+  # 启用交易完成通知
+  enable_trade_notify: true
+  
+  # 启用错误通知
+  enable_error_notify: true
+  
+  # 启用系统状态通知
+  enable_status_notify: false
+
+# 备份配置
+backup:
+  # 启用自动备份
+  enable_auto_backup: true
+  
+  # 备份间隔 (小时)
+  backup_interval: 24
+  
+  # 备份保存路径
+  backup_path: "backups/"
+  
+  # 保留的备份数量
+  keep_backups: 7
+  
+  # 备份内容
+  backup_items:
+    - "config/"
+    - "logs/"
+    - "charts/"
+    - "data/"
+
+# 更新配置
+update:
+  # 启用自动更新检查
+  enable_update_check: true
+  
+  # 更新检查间隔 (小时)
+  check_interval: 24
+  
+  # GitHub仓库地址
+  github_repo: "your_username/quantitative_trade"
+  
+  # 当前版本
+  current_version: "1.0.0"
+
+# 实验性功能
+experimental:
+  # 启用机器学习预测
+  enable_ml_predict: false
+  
+  # 启用自动参数优化
+  enable_auto_optimize: false
+  
+  # 启用多策略运行
+  enable_multi_strategy: false
+  
+  # 启用回测集成
+  enable_backtest_integration: false

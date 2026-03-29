@@ -1,0 +1,19 @@
+2026-03-08 11:47:09 - trading - INFO - [SIGNAL] binance BTCUSDT buy 0.001 @ 50000.0
+2026-03-08 11:47:09 - trading - INFO - [ORDER] binance BTCUSDT buy 0.001 @ 50000.0 - filled 测试订单
+2026-03-08 11:47:09 - trading - INFO - [TRADE] binance BTCUSDT buy 0.001 @ 50000.0 (fee: 0.5)
+2026-03-08 11:47:09 - trading - ERROR - [ERROR] binance BTCUSDT - test_error: 测试错误信息
+2026-03-08 11:47:09 - trading - ERROR - Details: {'detail': 'test'}
+2026-03-08 11:48:13 - trading - INFO - [SIGNAL] binance BTCUSDT buy 0.001 @ 50000.0
+2026-03-08 11:48:13 - trading - INFO - [SIGNAL] gate BTC_USDT sell 0.002 @ 50100.0
+2026-03-08 11:48:13 - trading - INFO - [SIGNAL] okx BTC-USDT-SWAP buy 0.003 @ 49900.0
+2026-03-08 11:48:13 - trading - INFO - [ORDER] binance BTCUSDT buy 0.001 @ 50000.0 - submitted 限价单
+2026-03-08 11:48:13 - trading - INFO - [ORDER] gate BTC_USDT sell 0.002 @ 50100.0 - filled 市价单
+2026-03-08 11:48:13 - trading - INFO - [TRADE] binance BTCUSDT buy 0.001 @ 50000.0 (fee: 0.5)
+2026-03-08 11:48:13 - trading - INFO - [TRADE] gate BTC_USDT sell 0.002 @ 50100.0 (fee: 1.0)
+2026-03-08 11:48:13 - trading - ERROR - [ERROR] binance BTCUSDT - api_error: API调用失败
+2026-03-08 11:48:13 - trading - ERROR - Details: {'code': 429, 'msg': '频率限制'}
+2026-03-08 11:48:13 - trading - ERROR - [ERROR] gate BTC_USDT - network_error: 网络连接超时
+2026-03-08 11:48:13 - trading - ERROR - Details: {'timeout': 30}
+2026-03-08 11:48:14 - trading - INFO - 监控系统已启动
+2026-03-08 11:48:14 - trading - INFO - HTTP监控服务器已启动，访问 http://localhost:8080/status
+2026-03-08 11:48:19 - trading - INFO - 监控系统已停止
